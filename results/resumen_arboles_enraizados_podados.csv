@@ -1,0 +1,10 @@
+Partición,Nodos,Aristas,Altura,Prof_Promedio,Layout
+df_original,25,24,2,1.60,Shell (Fallback)
+B2C,22,21,2,1.59,Shell (Fallback)
+W2C,22,21,2,1.59,Shell (Fallback)
+B4C,1,0,0,0.00,Shell (Fallback)
+W4C,1,0,0,0.00,Shell (Fallback)
+B8C,1,0,0,0.00,Shell (Fallback)
+W8C,1,0,0,0.00,Shell (Fallback)
+B16C,1,0,0,0.00,Shell (Fallback)
+W16C,1,0,0,0.00,Shell (Fallback)

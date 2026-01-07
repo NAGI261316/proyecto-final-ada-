@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Profesional - Proyecto de Análisis de Datos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+        header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0 0;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #fff;
+            transform: translateX(-50%);
+        }
+        .step {
+            margin: 40px 0;
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            clear: both;
+            overflow: hidden;
+        }
+        .step.left {
+            float: left;
+            width: 45%;
+            margin-right: 5%;
+        }
+        .step.right {
+            float: right;
+            width: 45%;
+            margin-left: 5%;
+        }
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .step h2 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.5em;
+        }
+        .step p {
+            margin: 10px 0;
+        }
+        .details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .step {
+                width: 80%;
+                float: none;
+                margin-left: 40px;
+            }
+            .step-number {
+                left: -15px;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pipeline Profesional</h1>
+        <p>Proyecto de Análisis de Datos - Flujo Completo</p>
+    </header>
+    <div class="container">
+        <div class="timeline">
+            <div class="step left">
+                <div class="step-number">1</div>
+                <h2>Configuración Inicial</h2>
+                <p>Configuración de librerías y entorno.</p>
+                <div class="details">
+                    <strong>Salida:</strong> Librerías importadas correctamente.
+                </div>
+            </div>
+
+            <div class="step right">
+                <div class="step-number">2</div>
+                <h2>Generación de Datos</h2>
+                <p>Dataset con 39 variables jerárquicas y target 'y'.</p>
+                <div class="details">
+                    <table>
+                        <tr><th>Propiedad</th><th>Valor</th></tr>
+                        <tr><td>Filas</td><td>10,000</td></tr>
+                        <tr><td>Columnas</td><td>40</td></tr>
+                        <tr><td>Media 'y'</td><td>42.80</td></tr>
+                        <tr><td>Std 'y'</td><td>12.08</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="step left">
+                <div class="step-number">3</div>
+                <h2>Particionamiento</h2>
+                <p>Particiones usando Quick Sort.</p>
+                <div class="details">
+                    <table>
+                        <tr><th>Partición</th><th>Tipo</th><th>Tamaño</th><th>Rango 'y'</th></tr>
+                        <tr><td>B2C</td><td>Mejores 50%</td><td>5,000</td><td>42.82-85.19</td></tr>
+                        <tr><td>W2C</td><td>Peores 50%</td><td>5,000</td><td>0.00-42.81</td></tr>
+                        <tr><td>B4C</td><td>Mejores 25%</td><td>2,500</td><td>50.84-85.19</td></tr>
+                        <tr><td>W4C</td><td>Peores 25%</td><td>2,500</td><td>0.00-34.56</td></tr>
+                        <tr><td>B8C</td><td>Mejores 12.5%</td><td>1,250</td><td>56.62-85.19</td></tr>
+                        <tr><td>W8C</td><td>Peores 12.5%</td><td>1,250</td><td>0.00-28.94</td></tr>
+                        <tr><td>B16C</td><td>Mejores 6.25%</td><td>625</td><td>61.67-85.19</td></tr>
+                        <tr><td>W16C</td><td>Peores 6.25%</td><td>625</td><td>0.00-24.44</td></tr>
+                    </table>
+                    <img src="results/grafico_densidad.png" alt="Densidad">
+                    <img src="results/diagrama_cajas.png" alt="Cajas">
+                </div>
+            </div>
+
+            <div class="step right">
+                <div class="step-number">4</div>
+                <h2>Correlación Pearson</h2>
+                <p>Análisis con threshold 0.6.</p>
+                <div class="details">
+                    <p>Correlaciones significativas en todas las particiones.</p>
+                    <img src="results/pearson_heatmap_df_original.png" alt="Heatmap">
+                </div>
+            </div>
+
+            <div class="step left">
+                <div class="step-number">5</div>
+                <h2>MST y Caminos</h2>
+                <p>Kruskal y Prim, caminos más largos.</p>
+                <div class="details">
+                    <img src="results/paso_01_df_original_grafos_mst_camino_resaltado.png" alt="MST df_original">
+                    <img src="results/paso_02_B2C_grafos_mst_camino_resaltado.png" alt="MST B2C">
+                </div>
+            </div>
+
+            <div class="step right">
+                <div class="step-number">6</div>
+                <h2>Comunidades Newman</h2>
+                <p>Detección de comunidades.</p>
+                <div class="details">
+                    <img src="results/comunidades_df_original.png" alt="Comunidades">
+                </div>
+            </div>
+
+            <div class="step left">
+                <div class="step-number">7</div>
+                <h2>Árboles Enraizados</h2>
+                <p>Podados por nivel en 'y'.</p>
+                <div class="details">
+                    <img src="results/paso_01_df_original_arbol_enraizado_PODADO.png" alt="Árbol Podado">
+                </div>
+            </div>
+
+            <div class="step right">
+                <div class="step-number">8</div>
+                <h2>Unión de Recorridos</h2>
+                <p>BFS/DFS por pares.</p>
+                <div class="details">
+                    <img src="results/paso_08_union_global.png" alt="Unión Global">
+                </div>
+            </div>
+
+            <div class="step left">
+                <div class="step-number">9</div>
+                <h2>Análisis Intersección</h2>
+                <p>Nodos cercanos vs discrepancias.</p>
+                <div class="details">
+                    <p>No se encontraron intersecciones.</p>
+                </div>
+            </div>
+
+            <div class="step right">
+                <div class="step-number">10</div>
+                <h2>Resultados Finales</h2>
+                <p>Consolidación en CSV y HTML.</p>
+                <div class="details">
+                    <a href="results/resultado_completo.html" class="link">Ver detalles completos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
